@@ -118,6 +118,7 @@ async-channel = "2.5.0"
 async-dropper = { version = "0.3.1", features = ["tokio", "simple"] }
 async-trait = "0.1.92"
 async_zip = { version = "0.0.19", features = ["tokio", "lzma", "bzip2", "xz", "deflate", "zstd"] }
+aws-lc-rs = { version = "1.19.0", default-features = false, features = ["non-fips", "prebuilt-nasm"] }
 axum = { version = "0.8.9", features = ["macros"] }
 axum-server = { version = "0.9.2", features = ["tls-rustls"] }
 base64 = "0.23.1"
@@ -263,7 +264,13 @@ predicates = "3.1.4"
 proc-macro2 = "1"
 prometheus-client = "0.26.0"
 quick-xml = { version = "0.42.0", features = ["overlapped-lists", "serialize"] }
-quinn = "0.11.12"
+quinn = { version = "0.11.12", default-features = false, features = [
+    "log",
+    "platform-verifier",
+    "runtime-tokio",
+    "rustls-aws-lc-rs",
+    "bloom",
+] }
 quote = "1"
 rand = "0.10.3"
 rand_xoshiro = "0.8.1"
@@ -283,7 +290,7 @@ rmp-serde = "1.3.1"
 rolling-file = "0.2.0"
 roxmltree = "0.20.0"
 rust-embed = "8.13.0"
-rustls = { version = "0.23.46", features = ["ring"] }
+rustls = "0.23.46"
 rustls-pemfile = "2.2.0"
 scopeguard = "1.2.0"
 sd-notify = "0.5"

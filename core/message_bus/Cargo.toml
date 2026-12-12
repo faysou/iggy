@@ -45,7 +45,7 @@ iggy_common = { workspace = true }
 libc = { workspace = true }
 prometheus-client = { workspace = true }
 ring = { workspace = true }
-rustls = { workspace = true }
+rustls = { workspace = true, features = ["ring"] }
 rustls-pemfile = { workspace = true }
 scopeguard = { workspace = true }
 server_common = { workspace = true }

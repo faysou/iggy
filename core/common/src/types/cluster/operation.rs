@@ -20,6 +20,7 @@ use crate::types::cluster::{
     ClusterNodeEndpoint, ClusterNodeId, ClusterObservation, JoinGrantVerifier, StorageIncarnation,
 };
 use crate::{IggyDuration, IggyError, IggyTimestamp, Page};
+use aws_lc_rs::rand;
 pub use iggy_binary_protocol::primitives::cluster::PartitionStoreBlocker;
 use serde::de::Error as _;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
@@ -36,11 +37,9 @@ impl ClusterRequestId {
     /// # Errors
     /// `InvalidConfiguration` when the system random source fails.
     pub fn generate() -> Result<Self, IggyError> {
-        let random = ring::rand::SystemRandom::new();
         loop {
             let mut bytes = [0u8; 16];
-            ring::rand::SecureRandom::fill(&random, &mut bytes)
-                .map_err(|_| IggyError::InvalidConfiguration)?;
+            rand::fill(&mut bytes).map_err(|_| IggyError::InvalidConfiguration)?;
             let identifier = u128::from_le_bytes(bytes);
             if identifier != 0 {
                 return Ok(Self(identifier));

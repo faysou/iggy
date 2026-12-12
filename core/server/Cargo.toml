@@ -81,7 +81,7 @@ prometheus-client = { workspace = true }
 rand = { workspace = true }
 ring = { workspace = true }
 rust-embed = { workspace = true, optional = true }
-rustls = { workspace = true }
+rustls = { workspace = true, features = ["ring"] }
 sd-notify = { workspace = true, optional = true }
 secrecy = { workspace = true }
 send_wrapper = { workspace = true }

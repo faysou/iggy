@@ -21,7 +21,7 @@ use crate::codes::{
 };
 use crate::consensus::{Command, HEADER_SIZE, Operation, RequestHeader};
 use crate::error::WireError;
-use ring::rand::{SecureRandom, SystemRandom};
+use aws_lc_rs::rand;
 use std::ops::Range;
 
 /// Where `RequestHeader::reserved` carries the legacy command code of a
@@ -107,12 +107,9 @@ impl RequestHeader {
         {
             0
         } else {
-            let random = SystemRandom::new();
             loop {
                 let mut bytes = [0u8; 16];
-                random
-                    .fill(&mut bytes)
-                    .map_err(|_| WireError::RandomSourceUnavailable)?;
+                rand::fill(&mut bytes).map_err(|_| WireError::RandomSourceUnavailable)?;
                 let id = u128::from_le_bytes(bytes);
                 if id != 0 {
                     break id;

@@ -17,6 +17,7 @@
 
 use crate::IggyError;
 use crate::utils::hex;
+use aws_lc_rs::rand;
 use iggy_binary_protocol::primitives::cluster::JOIN_GRANT_VERIFIER_SIZE;
 use secrecy::zeroize::{Zeroize, Zeroizing};
 use secrecy::{ExposeSecret, ExposeSecretMut, SecretBox};
@@ -41,10 +42,8 @@ impl JoinGrantSecret {
     /// # Errors
     /// `InvalidConfiguration` when the system random source fails.
     pub fn generate() -> Result<Self, IggyError> {
-        let random = ring::rand::SystemRandom::new();
         let mut secret = Self(SecretBox::default());
-        ring::rand::SecureRandom::fill(&random, secret.0.expose_secret_mut())
-            .map_err(|_| IggyError::InvalidConfiguration)?;
+        rand::fill(secret.0.expose_secret_mut()).map_err(|_| IggyError::InvalidConfiguration)?;
         Ok(secret)
     }
 

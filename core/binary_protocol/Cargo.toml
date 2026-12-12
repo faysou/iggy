@@ -30,10 +30,10 @@ repository = "https://github.com/apache/iggy"
 readme = "README.md"
 
 [dependencies]
+aws-lc-rs = { workspace = true }
 bytemuck = { workspace = true }
 bytes = { workspace = true }
 enumset = { workspace = true }
-ring = { workspace = true }
 secrecy = { workspace = true }
 serde = { workspace = true }
 thiserror = { workspace = true }
